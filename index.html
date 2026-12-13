@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little English World</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="logo" href="#" onclick="showPage('home')">🌈 Little English World</a>
+    <nav>
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('lessons')">Lessons</button>
+      <button onclick="showPage('games')">Games</button>
+      <button onclick="showPage('progress')">My Progress</button>
+      <button onclick="showPage('resources')">Resources</button>
+    </nav>
+  </header>
+
+<!-- LEARNING RESOURCES -->
+
+<section id="resources" class="page hidden">
+
+  <div class="section-heading">
+    <h1>Learning Resources 🌍</h1>
+    <p>Explore more websites to improve your English!</p>
+  </div>
+
+  <div class="resource-grid">
+
+    <!-- BRITISH COUNCIL -->
+
+    <div class="resource-card">
+
+      <div class="resource-icon">📚</div>
+
+      <h2>British Council</h2>
+
+      <p>
+        Improve your listening, speaking,
+        reading and writing skills.
+      </p>
+
+      <p class="resource-description">
+        Học và phát triển 4 kỹ năng tiếng Anh.
+      </p>
+
+      <a href="https://learnenglish.britishcouncil.org/"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="resource-button">
+        Visit Website ↗
+      </a>
+
+    </div>
+
+
+    <!-- BBC LEARNING ENGLISH -->
+
+    <div class="resource-card">
+
+      <div class="resource-icon">🎧</div>
+
+      <h2>BBC Learning English</h2>
+
+      <p>
+        Practise listening, pronunciation
+        and discover useful English vocabulary.
+      </p>
+
+      <p class="resource-description">
+        Luyện nghe, phát âm và học từ vựng.
+      </p>
+
+      <a href="https://www.bbc.co.uk/learningenglish"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="resource-button">
+        Visit Website ↗
+      </a>
+
+    </div>
+
+
+    <!-- CAMBRIDGE DICTIONARY -->
+
+    <div class="resource-card">
+
+      <div class="resource-icon">📖</div>
+
+      <h2>Cambridge Dictionary</h2>
+
+      <p>
+        Discover word meanings, IPA
+        and British English pronunciation.
+      </p>
+
+      <p class="resource-description">
+        Tra cứu từ điển, phiên âm IPA
+        và nghe phát âm Anh – Anh.
+      </p>
+
+      <a href="https://dictionary.cambridge.org/"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="resource-button">
+        Visit Website ↗
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="resource-note">
+    <h3>💡 Learning Tip</h3>
+    <p>
+      Explore these websites with your parents
+      or teachers and learn something new every day!
+    </p>
+  </div>
+
+</section>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="page">
+      <div class="hero">
+        <div class="hero-text">
+          <span class="welcome">HELLO, LITTLE LEARNER!</span>
+          <h1>Let's learn English<br>the fun way! 🎉</h1>
+          <p>Learn new words, listen, play games and become an English star!</p>
+          <button class="main-button" onclick="showPage('lessons')">
+            Start Learning 🚀
+          </button>
+        </div>
+        <div class="hero-picture">🧒🏻 📚 🌍</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <span>📚</span>
+          <h2 id="homeLessons">0</h2>
+          <p>Lessons completed</p>
+        </div>
+        <div class="stat-card">
+          <span>⭐</span>
+          <h2 id="homeStars">0</h2>
+          <p>Stars collected</p>
+        </div>
+        <div class="stat-card">
+          <span>🎯</span>
+          <h2 id="homeWords">0</h2>
+          <p>Words to explore</p>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <h2>Choose your learning level 🌟</h2>
+        <p>Start easy and learn step by step!</p>
+      </div>
+      <div id="homeLessonsGrid" class="level-grid"></div>
+    </section>
+
+    <!-- LESSONS -->
+    <section id="lessons" class="page hidden">
+      <div class="section-heading">
+        <h1>Explore Lessons 📚</h1>
+        <p>Choose a level and discover new English words!</p>
+      </div>
+
+      <div class="level-section">
+        <h2>🟢 Level 1 – Easy</h2>
+        <p>Learn simple words around you.</p>
+        <div id="easyLessons" class="lesson-grid"></div>
+      </div>
+
+      <div class="level-section">
+        <h2>🟡 Level 2 – Medium</h2>
+        <p>Learn more words and everyday expressions.</p>
+        <div id="mediumLessons" class="lesson-grid"></div>
+      </div>
+
+      <div class="level-section">
+        <h2>🔴 Level 3 – Hard</h2>
+        <p>Explore more challenging vocabulary.</p>
+        <div id="hardLessons" class="lesson-grid"></div>
+      </div>
+    </section>
+
+    <!-- LESSON DETAIL -->
+    <section id="lessonDetail" class="page hidden">
+      <button class="back-button" onclick="showPage('lessons')">
+        ← Back to lessons
+      </button>
+      <div id="lessonContent"></div>
+      <div id="lessonQuiz"></div>
+    </section>
+
+    <!-- GAMES -->
+    <section id="games" class="page hidden">
+      <div class="section-heading">
+        <h1>English Fun Games 🎮</h1>
+        <p>Learn English while playing!</p>
+      </div>
+
+      <div class="game-card">
+        <div class="game-icon">🧠</div>
+        <h2>Word Quiz</h2>
+        <p>Choose the correct English meaning.</p>
+        <button class="main-button" onclick="startGame()">Play Now</button>
+      </div>
+
+      <div id="gameArea" class="game-area">
+        <h2 id="gameQuestion"></h2>
+        <div id="gameAnswers" class="answer-grid"></div>
+        <p id="gameFeedback"></p>
+        <button id="gameNext" class="main-button hidden" onclick="nextGameQuestion()">
+          Next Question
+        </button>
+      </div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section id="progress" class="page hidden">
+      <div class="section-heading">
+        <h1>My Learning Progress 🏆</h1>
+        <p>Look how much you have learned!</p>
+      </div>
+
+      <div class="progress-card">
+        <h2>⭐ Your achievements</h2>
+        <p>Lessons completed: <strong id="progressCount">0</strong></p>
+        <p>Total stars: <strong id="progressStars">0</strong></p>
+        <div class="progress-track">
+          <div id="totalBar" class="progress-fill"></div>
+        </div>
+        <h3>My badges</h3>
+        <div class="badges">
+          <span id="badge1">🔒 First lesson</span>
+          <span id="badge2">🔒 5 lessons</span>
+          <span id="badge3">🔒 10 lessons</span>
+        </div>
+        <h3>Completed lessons</h3>
+        <ul id="completedList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <h2>🌈 Little English World</h2>
+    <p>Learning English is fun. Keep shining! ⭐</p>
+  </footer>
+
+<!-- ===================================== -->
+<!-- LITTLE ENGLISH AI TUTOR -->
+<!-- ===================================== -->
+
+<button id="aiToggle"
+        class="ai-toggle"
+        aria-label="Open English Tutor"
+        aria-controls="aiChat"
+        aria-expanded="false"
+        onclick="toggleAIChat()">
+  🤖
+</button>
+
+<div id="aiChat" class="ai-chat hidden">
+
+  <!-- AI HEADER -->
+
+  <div class="ai-header">
+
+    <div class="ai-avatar">🤖</div>
+
+    <div class="ai-title">
+      <h3>Little English AI Tutor</h3>
+      <p>Your English learning helper</p>
+    </div>
+
+    <button class="ai-close"
+            aria-label="Close tutor"
+            onclick="toggleAIChat()">
+      ✕
+    </button>
+
+  </div>
+
+  <!-- CHAT MESSAGES -->
+
+  <div id="aiMessages"
+       class="ai-messages"
+       role="log"
+       aria-live="polite">
+
+    <div class="ai-message bot">
+
+      Hello, little learner! 🌈
+
+      <br><br>
+
+      Xin chào! Mình là trợ lý học tiếng Anh
+      của bạn.
+
+      <br><br>
+
+      Hôm nay chúng ta cùng học nhé!
+
+    </div>
+
+  </div>
+
+  <!-- QUICK QUESTIONS -->
+
+  <div class="ai-suggestions">
+
+    <button onclick="quickAI('Vocabulary')">
+      📚 Vocabulary
+    </button>
+
+    <button onclick="quickAI('Grammar')">
+      ✏️ Grammar
+    </button>
+
+    <button onclick="quickAI('Pronunciation')">
+      🔊 Pronunciation
+    </button>
+
+    <button onclick="quickAI('Writing')">
+      📝 Check Writing
+    </button>
+
+    <button onclick="quickAI('Practice')">
+      🎯 Practice
+    </button>
+
+    <button onclick="quickAI('Tips')">
+      🌟 Learning Tips
+    </button>
+
+  </div>
+
+  <!-- CHAT INPUT -->
+
+  <div class="ai-input-area">
+
+    <input type="text"
+           id="aiInput"
+           maxlength="200"
+           autocomplete="off"
+           aria-label="English learning question"
+           placeholder="Ask me about English..."
+           onkeydown="handleAIEnter(event)">
+
+    <button class="ai-send"
+            aria-label="Send message"
+            onclick="sendAIMessage()">
+      ➤
+    </button>
+
+  </div>
+
+  <div class="ai-footer">
+    Local learning assistant · Learn and practise!
+  </div>
+
+</div>
+
+<!-- END LITTLE ENGLISH AI TUTOR -->
+
+</body>
+</html>
